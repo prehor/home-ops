@@ -6,7 +6,7 @@ metadata:
   name: "${APP}-bootstrap"
 spec:
   trigger:
-    manual: restore-once
+    manual: "${VOLSYNC_RESTORE:-restore-once}"
   restic:
     copyMethod: Snapshot
     repository: "${APP}-volsync-minio"
