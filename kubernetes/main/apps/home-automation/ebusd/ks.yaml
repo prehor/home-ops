@@ -23,7 +23,6 @@ spec:
       VOLSYNC_CAPACITY: 512Mi
       VOLSYNC_CACHE_CAPACITY: 512Mi
       VOLSYNC_UNLOCK: "2025-08-16-001"
-      VOLSYNC_RESTORE: "2026-12-12-001"
   prune: true
   sourceRef:
     kind: GitRepository

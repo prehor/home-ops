@@ -6,9 +6,16 @@ metadata:
   name: "${APP}-bootstrap"
 spec:
   trigger:
-    manual: "${VOLSYNC_RESTORE:-restore-once}"
+    manual: restore-once
   restic:
     copyMethod: Snapshot
+    # keep only the VolumeSnapshot, drop the temp dest and cache PVCs after restore
+    cleanupCachePVC: true
+    cleanupTempPVC: true
+    # restore the latest backup by default; set VOLSYNC_RESTORE_PREVIOUS (skip N newest)
+    # or VOLSYNC_RESTORE_AS_OF (RFC3339) in ks.yaml to restore an older one
+    previous: ${VOLSYNC_RESTORE_PREVIOUS:-0}
+    restoreAsOf: "${VOLSYNC_RESTORE_AS_OF:-2999-12-31T23:59:59Z}"
     repository: "${APP}-volsync-minio"
     cacheStorageClassName: "${VOLSYNC_CACHE_SNAPSHOTCLASS:-local-generic}"
     cacheAccessModes: ["${VOLSYNC_CACHE_ACCESSMODES:-ReadWriteOnce}"]
